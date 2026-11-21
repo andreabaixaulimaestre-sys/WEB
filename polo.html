@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REWOVEN | Ralph Lauren Kids Polo</title>
+    <link rel="icon" type="image/jpeg" href="./fotos/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<mi-cabecera></mi-cabecera>
+
+<main class="mt-5 pt-5">
+<section class="container py-5">
+
+    <div class="row align-items-start mb-5">
+        <div class="col-md-6 text-center mb-4">
+            <img src="./fotos/polo.png" class="img-fluid" alt="Green Polo Ralph Lauren kids polo shirt, age 12 months">
+        </div>
+
+        <div class="col-md-6">
+            <span class="badge badge-estado mb-3">Pre-loved</span>
+            <h3 class="mb-3">Polo Ralph Lauren Kids Polo Shirt – Green</h3>
+            <p class="h5 mb-4">NT$ 505</p>
+            <hr>
+            <p class="mt-4">
+                A soft green cotton polo from Polo Ralph Lauren for the little ones.
+                Classic collar, comfortable fit and in great condition. Babies grow
+                fast, so giving clothes a second life makes even more sense here.
+            </p>
+
+            <ul class="list-unstyled mt-4">
+                <li><strong>Age:</strong> 12 months</li>
+                <li><strong>Size:</strong> 2XS</li>
+                <li><strong>Colour:</strong> Green</li>
+                <li><strong>Material:</strong> Cotton</li>
+                <li><strong>Brand:</strong> Polo Ralph Lauren</li>
+                <li><strong>Condition:</strong> Pre-loved</li>
+            </ul>
+
+            <div class="mt-4">
+                <button class="btn btn-dark" id="btnAdd">Add to cart</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+</main>
+
+<mi-pie></mi-pie>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="./js/componentes.js"></script>
+<script src="./js/carrito.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.getElementById("btnAdd").addEventListener("click", function () {
+    agregarAlCarrito(
+        "RW013",
+        "Polo Ralph Lauren Kids Polo – Green",
+        "Green cotton polo, age 12 months, size 2XS",
+        "./fotos/polo-nino.jpg",
+        505,
+        10
+    );
+});
+</script>
+
+</body>
+</html>

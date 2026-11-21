@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REWOVEN | Levi's Flared Jeans</title>
+    <link rel="icon" type="image/jpeg" href="./fotos/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<mi-cabecera></mi-cabecera>
+
+<main class="mt-5 pt-5">
+<section class="container py-5">
+
+    <div class="row align-items-start mb-5">
+        <div class="col-md-6 text-center mb-4">
+            <img src="./fotos/levis3.png" class="img-fluid" alt="Levi's flared contrast stitch jeans in dark wash denim, 26W UK 6">
+        </div>
+
+        <div class="col-md-6">
+            <span class="badge badge-estado mb-3">Pre-loved</span>
+            <h3 class="mb-3">Levi's Flared Contrast Stitch Jeans</h3>
+            <p class="h5 mb-4">NT$ 1,613</p>
+            <hr>
+            <p class="mt-4">
+                Flared Levi's jeans in a rich dark wash, finished with eye-catching
+                contrast stitching. A 70s-inspired shape that elongates the leg and
+                pairs perfectly with boots or platforms.
+            </p>
+
+            <ul class="list-unstyled mt-4">
+                <li><strong>Size:</strong> 26W (UK 6)</li>
+                <li><strong>Colour:</strong> Dark wash denim</li>
+                <li><strong>Brand:</strong> Levi's</li>
+                <li><strong>Fit:</strong> Flared</li>
+                <li><strong>Condition:</strong> Pre-loved</li>
+            </ul>
+
+            <div class="mt-4">
+                <button class="btn btn-dark" id="btnAdd">Add to cart</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+</main>
+
+<mi-pie></mi-pie>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="./js/componentes.js"></script>
+<script src="./js/carrito.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.getElementById("btnAdd").addEventListener("click", function () {
+    agregarAlCarrito(
+        "RW011",
+        "Levi's Flared Contrast Stitch Jeans",
+        "Dark wash flared denim, 26W UK 6",
+        "./fotos/levis-flared.jpg",
+        1613,
+        1
+    );
+});
+</script>
+
+</body>
+</html>

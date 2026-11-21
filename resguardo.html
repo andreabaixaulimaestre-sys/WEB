@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REWOVEN | Shipping and payment</title>
+    <link rel="icon" type="image/jpeg" href="./fotos/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<mi-cabecera></mi-cabecera>
+
+<main class="mt-5 pt-5">
+<section class="container py-5">
+
+    <h2 class="titulo-seccion text-center mb-5">SHIPPING AND PAYMENT</h2>
+
+    <form id="formPedido">
+
+        <h3 class="mb-4">Shipping address</h3>
+
+        <div class="mb-3">
+            <label class="form-label">Full name</label>
+            <input type="text" class="form-control" name="nombre" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Address</label>
+            <input type="text" class="form-control" name="direccion" required>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">City</label>
+                <input type="text" class="form-control" name="ciudad" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Postal code</label>
+                <input type="text" class="form-control" name="cp" required>
+            </div>
+        </div>
+        <div class="mb-5">
+            <label class="form-label">Phone</label>
+            <input type="text" class="form-control" name="telefono" required>
+        </div>
+
+        <h3 class="mb-4">Payment method</h3>
+
+        <div class="mb-4">
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="metodoPago" id="tarjeta" value="Card" checked>
+                <label class="form-check-label" for="tarjeta">Credit / debit card</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="metodoPago" id="transferencia" value="Bank transfer">
+                <label class="form-check-label" for="transferencia">Bank transfer</label>
+            </div>
+        </div>
+
+        <div id="datosTarjeta">
+            <p class="text-muted small">Demo only: card data is not stored.</p>
+            <div class="mb-3">
+                <label class="form-label">Cardholder name</label>
+                <input type="text" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Card number</label>
+                <input type="text" class="form-control" maxlength="16">
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Expiry date</label>
+                    <input type="month" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">CVV</label>
+                    <input type="text" class="form-control" maxlength="3">
+                </div>
+            </div>
+        </div>
+
+        <div id="datosTransferencia" style="display:none;">
+            <p>Please transfer the total to the account below. Your order will be shipped once the payment is confirmed.</p>
+            <p><strong>Bank:</strong> REWOVEN Demo Bank<br><strong>Account:</strong> 000-123-456-789</p>
+        </div>
+
+        <div class="text-end mt-5">
+            <a href="finalizarCompra.html" class="btn btn-rewoven me-2">Back</a>
+            <button type="submit" class="btn btn-dark">Confirm purchase</button>
+        </div>
+
+    </form>
+
+</section>
+</main>
+
+<mi-pie></mi-pie>
+
+<script src="./js/componentes.js"></script>
+<script src="./js/usuarios.js"></script>
+<script src="./js/carrito.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const usuario = requiereLogin();
+    cargarCarrito();
+    if (usuario && carrito.length === 0) window.location.href = "verCarrito.html";
+
+    // Rellena los datos con los del usuario
+    if (usuario) {
+        const f = document.getElementById("formPedido");
+        f.nombre.value    = (usuario.nombre + " " + usuario.apellidos).trim();
+        f.direccion.value = usuario.direccion || "";
+        f.ciudad.value    = usuario.ciudad || "";
+        f.cp.value        = usuario.cp || "";
+        f.telefono.value  = usuario.telefono || "";
+    }
+
+    document.querySelectorAll("input[name=metodoPago]").forEach(r => {
+        r.addEventListener("change", () => {
+            const tarjeta = document.getElementById("tarjeta").checked;
+            document.getElementById("datosTarjeta").style.display = tarjeta ? "block" : "none";
+            document.getElementById("datosTransferencia").style.display = tarjeta ? "none" : "block";
+        });
+    });
+
+    document.getElementById("formPedido").addEventListener("submit", function (e) {
+        e.preventDefault();
+        cargarCarrito();
+        if (carrito.length === 0) return;
+        const id = crearPedido(carrito, {
+            direccion: this.direccion.value, ciudad: this.ciudad.value, cp: this.cp.value,
+            telefono: this.telefono.value, metodoPago: this.metodoPago.value
+        });
+        eliminarCarrito();
+        guardarMensaje("Thank you! Your order #" + id + " has been placed.");
+        window.location.href = "misPedidos.html";
+    });
+</script>
+
+</body>
+</html>

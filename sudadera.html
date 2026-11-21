@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REWOVEN | Stüssy Hoodie</title>
+    <link rel="icon" type="image/jpeg" href="./fotos/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<mi-cabecera></mi-cabecera>
+
+<main class="mt-5 pt-5">
+<section class="container py-5">
+
+    <div class="row align-items-start mb-5">
+        <div class="col-md-6 text-center mb-4">
+            <img src="./fotos/sudadera.png" class="img-fluid" alt="Black Stüssy spellout hoodie, size M">
+        </div>
+
+        <div class="col-md-6">
+            <span class="badge badge-estado mb-3">Sale</span>
+            <h3 class="mb-3">Stüssy Spellout Hoodie – Black</h3>
+            <p class="h5 mb-4">
+                <s class="text-muted">NT$ 4,262</s>
+                <span class="ms-2">NT$ 3,836</span>
+            </p>
+            <hr>
+            <p class="mt-4">
+                A black cotton hoodie with the iconic Stüssy spellout print.
+                Heavy, comfortable and a streetwear classic. Now at a reduced
+                price, because the best way to shop sustainably is to buy what already exists.
+            </p>
+
+            <ul class="list-unstyled mt-4">
+                <li><strong>Size:</strong> M</li>
+                <li><strong>Colour:</strong> Black</li>
+                <li><strong>Material:</strong> Cotton</li>
+                <li><strong>Brand:</strong> Stüssy</li>
+                <li><strong>Condition:</strong> Pre-loved</li>
+            </ul>
+
+            <div class="mt-4">
+                <button class="btn btn-dark" id="btnAdd">Add to cart</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+</main>
+
+<mi-pie></mi-pie>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="./js/componentes.js"></script>
+<script src="./js/carrito.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.getElementById("btnAdd").addEventListener("click", function () {
+    agregarAlCarrito(
+        "RW015",
+        "Stüssy Spellout Hoodie – Black",
+        "Black cotton hoodie, size M",
+        "./fotos/sudadera.png",
+        3836,
+        10
+    );
+});
+</script>
+
+</body>
+</html>

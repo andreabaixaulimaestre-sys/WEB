@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REWOVEN | Products</title>
+<link rel="icon" type="image/jpeg" href="./fotos/favicon.jpg">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/styles.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="./js/componentes.js" defer></script>
+</head>
+
+<body>
+
+<mi-cabecera></mi-cabecera>
+
+<main class="container py-5 mt-5">
+
+  <div class="text-center mb-5">
+    <h2 class="titulo-seccion">PRODUCTS</h2>
+  </div>
+
+  <!-- SUBMENU -->
+  <div class="d-flex justify-content-center mb-5">
+    <ul class="sub-menu">
+      <li><a href="productos.html" data-cat="">ALL</a></li>
+      <li><a href="ropaMujer.html" data-cat="women">WOMEN</a></li>
+      <li><a href="ropaHombre.html" data-cat="men">MEN</a></li>
+      <li><a href="ropaNino.html" data-cat="kids">KIDS</a></li>
+      <li><a href="productos.html?cat=upcycled" data-cat="Sales">SALES</a></li>
+    </ul>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="row g-4 mb-5">
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="categoria-card">
+        <a href="ropaMujer.html" class="producto-link">
+          <img src="./fotos/productosMujer.png" alt="Women's clothing" class="img-fluid">
+          <h3>WOMEN</h3>
+        </a>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="categoria-card">
+        <a href="ropaHombre.html" class="producto-link">
+          <img src="./fotos/productosHombre.png" alt="Men's clothing" class="img-fluid">
+          <h3>MEN</h3>
+        </a>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="categoria-card">
+        <a href="ropaNino.html" class="producto-link">
+          <img src="./fotos/productosNino.png" alt="Kids' clothing" class="img-fluid">
+          <h3>KIDS</h3>
+        </a>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="categoria-card">
+        <a href="rebajas.html?cat=upcycled" class="producto-link">
+          <img src="./fotos/productosRebajas.png" alt="Sales" class="img-fluid">
+          <h3>SALES</h3>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH + FILTERS -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-md-8">
+      <form method="get" action="productos.html">
+        <input type="hidden" name="cat" id="catHidden">
+        <div class="input-group">
+          <input type="text" name="q" id="inputBusqueda" class="form-control" placeholder="Search products...">
+          <select name="cond" id="selectEstado" class="form-select" style="max-width: 180px;">
+            <option value="">Any condition</option>
+            <option value="new">Like new</option>
+            <option value="good">Good</option>
+            <option value="used">Used</option>
+          </select>
+          <button class="btn btn-dark" type="submit">Search</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <h3 class="mb-4" id="tituloResultados"></h3>
+  <div class="row g-4" id="listaProductos"></div>
+
+  <div class="d-flex justify-content-center mt-5">
+    <nav><ul class="pagination" id="paginacion"></ul></nav>
+  </div>
+
+</main>
+
+<mi-pie></mi-pie>
+
+<script src="./js/carrito.js"></script>
+<script src="./js/catalogo.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

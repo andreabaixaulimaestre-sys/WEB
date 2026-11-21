@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REWOVEN | Brown Scarf</title>
+    <link rel="icon" type="image/jpeg" href="./fotos/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<mi-cabecera></mi-cabecera>
+
+<main class="mt-5 pt-5">
+<section class="container py-5">
+
+    <div class="row align-items-start mb-5">
+        <div class="col-md-6 text-center mb-4">
+            <img src="./fotos/bufanda.png" class="img-fluid" alt="Brown viscose scarf">
+        </div>
+
+        <div class="col-md-6">
+            <span class="badge badge-estado mb-3">Pre-loved</span>
+            <h3 class="mb-3">Brown Viscose Scarf</h3>
+            <p class="h5 mb-4">NT$ 400</p>
+            <hr>
+            <p class="mt-4">
+                A soft, lightweight scarf in a warm earthy brown. Drapes beautifully
+                and adds colour and texture to any outfit, from a simple tee to a
+                winter coat.
+            </p>
+
+            <ul class="list-unstyled mt-4">
+                <li><strong>Size:</strong> One size</li>
+                <li><strong>Colour:</strong> Brown</li>
+                <li><strong>Material:</strong> Viscose</li>
+                <li><strong>Brand:</strong> Unbranded</li>
+                <li><strong>Condition:</strong> Pre-loved</li>
+            </ul>
+
+            <div class="mt-4">
+                <button class="btn btn-dark" id="btnAdd">Add to cart</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+</main>
+
+<mi-pie></mi-pie>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="./js/componentes.js"></script>
+<script src="./js/carrito.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.getElementById("btnAdd").addEventListener("click", function () {
+    agregarAlCarrito(
+        "RW012",
+        "Brown Viscose Scarf",
+        "Unbranded brown viscose scarf, one size",
+        "./fotos/bufanda-marron.jpg",
+        400,
+        1
+    );
+});
+</script>
+
+</body>
+</html>

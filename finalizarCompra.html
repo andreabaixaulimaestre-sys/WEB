@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REWOVEN | Checkout</title>
+    <link rel="icon" type="image/jpeg" href="./fotos/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<mi-cabecera></mi-cabecera>
+
+<main class="mt-5 pt-5">
+<section class="container py-5">
+
+    <h2 class="titulo-seccion text-center mb-5">ORDER SUMMARY</h2>
+
+    <div id="contenidoCompra"></div>
+
+    <div class="text-end mt-4">
+        <a href="verCarrito.html" class="btn btn-rewoven me-2">Back to cart</a>
+        <button onclick="enviarCarrito()" class="btn btn-dark">Continue</button>
+    </div>
+
+</section>
+</main>
+
+<mi-pie></mi-pie>
+
+<script src="./js/componentes.js"></script>
+<script src="./js/usuarios.js"></script>
+<script src="./js/carrito.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Si no hay sesión iniciada, redirige al login
+    if (requiereLogin()) {
+        window.addEventListener("load", mostrarCompra);
+    }
+</script>
+
+</body>
+</html>
