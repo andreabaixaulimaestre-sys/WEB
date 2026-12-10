@@ -9,11 +9,42 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/styles.css">
 </head>
+<script>
+fetch("./data/productos.json")
+  .then(r => r.json())
+  .then(lista => {
+    let piezas = 0, agua = 0, co2 = 0;
+    pedidosDeUsuario()
+      .filter(p => p.estado !== "cancelled")
+      .forEach(p => p.lineas.forEach(l => {
+        const prod = lista.find(x => x.codigo === l.codigo);
+        if (!prod) return;
+        piezas += l.cantidad;
+        agua += prod.agua * l.cantidad;
+        co2 += prod.co2 * l.cantidad;
+      }));
+    document.getElementById("miPiezas").textContent = piezas.toLocaleString("en-US");
+    document.getElementById("miAgua").textContent = agua.toLocaleString("en-US");
+    document.getElementById("miCo2").textContent = co2.toLocaleString("en-US");
+  })
+  .catch(() => {});
+</script>
 <body>
 
 <mi-cabecera></mi-cabecera>
 
 <main class="mt-5 pt-5">
+    <div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="impacto-caja text-start">
+            <h6>My impact</h6>
+            <p class="mb-1">Pieces rewoven: <strong id="miPiezas">0</strong></p>
+            <p class="mb-1">Water saved: <strong id="miAgua">0</strong> L</p>
+            <p class="mb-1">CO₂ avoided: <strong id="miCo2">0</strong> kg</p>
+            <p class="impacto-fuente mb-0">Based on your orders that are not cancelled. Estimates from public life-cycle data.</p>
+        </div>
+    </div>
+</div>
 <section class="container py-5 text-center">
 
     <h2 class="mb-2">You are logged in as:</h2>
