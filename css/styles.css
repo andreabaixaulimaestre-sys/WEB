@@ -376,3 +376,43 @@ footer a:hover { color: #fff; }
   cursor: pointer;
 }
 #btnTop:hover { background-color: var(--marron); }
+/* ---------- Readability (feedback) ---------- */
+html { font-size: 18px; }
+body { font-size: 1.1rem; font-weight: 500; line-height: 1.55; }
+.nav-link { font-size: 0.95rem; font-weight: 500; }
+.dropdown-item { font-size: 1rem; }
+.form-control, .form-select, .form-label { font-size: 1rem; }
+.sub-menu li a { font-size: 1rem; }
+.impacto-mini { font-size: 0.95rem; }
+.impacto-fuente { font-size: 0.85rem; }
+.small, small { font-size: 0.9rem; }
+footer { font-size: 1rem; }
+.text-muted { color: #555a47 !important; }
+/* ---------- Favourites ---------- */
+.btn-fav {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  width: 42px; height: 42px; border: none; border-radius: 50%;
+  background: rgba(255, 253, 248, 0.92); color: var(--bosque);
+  font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.btn-fav.activo { color: #b3261e; }
+.btn-fav:hover { transform: scale(1.1); }
+/* ---------- Dark mode ---------- */
+[data-theme="dark"] {
+  --crema: #1E1A15; --arena: #2F2921; --camel: #C9A27E; --marron: #EFE6D6;
+  --salvia: #8FA37A; --oliva: #B7BDA6; --bosque: #8DB596;
+}
+[data-theme="dark"] body { background-color: var(--crema); color: var(--marron); }
+[data-theme="dark"] .card,
+[data-theme="dark"] .producto-card { background-color: #28231C; color: var(--marron); }
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select { background-color: #28231C; color: var(--marron); border-color: #4A4034; }
+[data-theme="dark"] .btn-dark {
+  --bs-btn-color: #1E1A15; --bs-btn-bg: var(--bosque); --bs-btn-border-color: var(--bosque);
+  --bs-btn-hover-color: #1E1A15; --bs-btn-hover-bg: var(--salvia); --bs-btn-hover-border-color: var(--salvia);
+  --bs-btn-active-color: #1E1A15; --bs-btn-active-bg: var(--salvia); --bs-btn-active-border-color: var(--salvia);
+}
+[data-theme="dark"] .navbar-toggler-icon { filter: invert(1); }
+[data-theme="dark"] footer { background-color: var(--bosque) !important; color: #1E1A15 !important; }
+[data-theme="dark"] footer a { color: #1E1A15; text-decoration: underline; }
+[data-theme="dark"] .btn-fav { background: rgba(30, 26, 21, 0.85); }
