@@ -1,6 +1,5 @@
 
 
-/* ===== REWOVEN - catalogo.js (usa jQuery) ===== */
 const POR_PAGINA = 8;
 const ETIQUETAS_ESTADO = { new: "Like new", good: "Good", used: "Used" };
 const NOMBRES_CAT = { women: "Women", men: "Men", kids: "Kids", sale: "Sales", favs: "Favourites" };
