@@ -1,6 +1,13 @@
 
 
-/* ===== REWOVEN - componentes.js ===== */
+(function () {
+  try {
+    if (localStorage.getItem("rewoven-tema") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      document.documentElement.setAttribute("data-bs-theme", "dark");
+    }
+  } catch (e) {}
+})();
 
 class Cabecera extends HTMLElement {
   constructor() {
@@ -37,6 +44,7 @@ class Cabecera extends HTMLElement {
                   <li><hr class="dropdown-divider"></li>
                   <li><a class="dropdown-item" href="usuario.html">My account</a></li>
                   <li><a class="dropdown-item" href="misPedidos.html">My orders</a></li>
+                  <li><a class="dropdown-item" href="favoritos.html">My favourites</a></li>
                   <li><button type="button" class="dropdown-item" id="btnLogout">Log out</button></li>
                 </ul>
               </li>
@@ -47,6 +55,9 @@ class Cabecera extends HTMLElement {
                   <li><a class="dropdown-item" href="finalizarCompra.html">Checkout</a></li>
                 </ul>
               </li>
+              <li class="nav-item">
+                <button type="button" class="nav-link" id="btnTema" style="background:none;border:0;"></button>
+              </li>
             </ul>
           </div>
         </div>
@@ -56,6 +67,25 @@ class Cabecera extends HTMLElement {
     this.querySelector("#btnLogout").addEventListener("click", () => {
       try { localStorage.removeItem("usuarioActual"); } catch (e) {}
       window.location.href = "iniciarSesion.html";
+    });
+
+    // Modo oscuro
+    const btn = this.querySelector("#btnTema");
+    const etiqueta = () => {
+      btn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀ Light" : "☾ Dark";
+    };
+    etiqueta();
+    btn.addEventListener("click", () => {
+      const oscuro = document.documentElement.getAttribute("data-theme") === "dark";
+      if (oscuro) {
+        document.documentElement.removeAttribute("data-theme");
+        document.documentElement.setAttribute("data-bs-theme", "light");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.setAttribute("data-bs-theme", "dark");
+      }
+      try { localStorage.setItem("rewoven-tema", oscuro ? "light" : "dark"); } catch (e) {}
+      etiqueta();
     });
   }
 }
@@ -72,7 +102,7 @@ class Pie extends HTMLElement {
           <a href="https://www.facebook.com" class="me-3" target="_blank" rel="noopener">Facebook</a>
           <a href="https://www.twitter.com" target="_blank" rel="noopener">Twitter</a>
         </div>
-        <p class="mt-3 mb-0" style="font-size: 0.75rem; opacity: 0.8;">
+        <p class="mt-3 mb-0" style="font-size: 0.85rem; opacity: 0.9;">
           Supporting SDG 11 · 12 · 13 — Sustainable cities, Responsible consumption, Climate action
         </p>
       </footer>
@@ -95,7 +125,7 @@ if (window.jQuery) {
     // 2) Datos de impacto desde el JSON
     $.getJSON("./data/productos.json").done(function (lista) {
 
-      // 2a) Ficha de producto: busca el producto por el nombre de la página
+      // 2a) Ficha de producto: impacto y favoritos
       const archivo = window.location.pathname.split("/").pop();
       const prod = lista.find(p => p.pagina === archivo);
       if (prod && $("#btnAdd").length) {
@@ -109,6 +139,23 @@ if (window.jQuery) {
           </div>`).hide();
         $("#btnAdd").closest("div").before(caja);
         caja.slideDown(400);
+
+        // Botón de favoritos en la ficha
+        const CF = "rewoven-favoritos";
+        const leer = () => {
+          try { const f = JSON.parse(localStorage.getItem(CF)); return Array.isArray(f) ? f : []; }
+          catch (e) { return []; }
+        };
+        const $fav = $('<button type="button" class="btn btn-rewoven ms-2" id="btnFavFicha"></button>');
+        const pintar = () => $fav.text(leer().includes(prod.codigo) ? "♥ Saved" : "♡ Save to favourites");
+        pintar();
+        $fav.on("click", function () {
+          let f = leer();
+          f = f.includes(prod.codigo) ? f.filter(x => x !== prod.codigo) : f.concat(prod.codigo);
+          try { localStorage.setItem(CF, JSON.stringify(f)); } catch (e) {}
+          pintar();
+        });
+        $("#btnAdd").after($fav);
       }
 
       // 2b) Contadores animados (home): elementos con data-stat
